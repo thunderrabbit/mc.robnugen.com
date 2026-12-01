@@ -14,6 +14,9 @@ spl_autoload_register($autoloader->load(...));
 // Errors go to the log until Config says otherwise, below.
 \Security\ErrorOutput::hide();
 
+// This page runs without prepend.php, so it sends them itself.
+\Security\Headers::send();
+
 $mla_request = new \Mlaphp\Request();
 
 try {
