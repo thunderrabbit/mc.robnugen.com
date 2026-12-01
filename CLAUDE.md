@@ -63,7 +63,7 @@ Test/agent login creds for `https://mc.robnugen.com/` are in `.SECRET_LOGIN_FOR_
   IP, 15-minute window, table `login_attempts`); a correct password clears
   the username's rows. A missing table means no throttle.
   An unknown username still runs `password_verify()` against a fixed
-  stand-in hash (`IsLoggedIn::ABSENT_USER_HASH`), so it takes as long to
+  stand-in hash (`PasswordHash::absentUserHash()`), so it takes as long to
   refuse as a wrong password.
 - **New passwords** go through `Auth\PasswordPolicy::problems()` at
   registration and on a password change (empty list = acceptable); login
