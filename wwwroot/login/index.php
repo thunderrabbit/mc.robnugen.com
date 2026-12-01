@@ -30,6 +30,7 @@ $inner_page->setTemplate("login/login_content.tpl.php");
 // Check if user just registered
 $show_success = isset($_GET['registered']) && $_GET['registered'] === '1';
 $inner_page->set("show_success_message", $show_success);
+$inner_page->set("show_throttled_message", $is_logged_in->wasThrottled());
 
 $page->set("page_content", $inner_page->grabTheGoods());
 
