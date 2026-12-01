@@ -49,5 +49,8 @@
 
 <div class="PagePanel">
     <p>Logged in as: <strong><?= htmlspecialchars($username) ?></strong></p>
-    <a href="/logout/">Logout</a>
+    <form action="/logout/" method="POST" class="LogoutForm">
+        <?= $csrf_field ?>
+        <button type="submit">Logout</button>
+    </form>
 </div>

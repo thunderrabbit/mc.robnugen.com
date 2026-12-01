@@ -60,6 +60,8 @@ class Template
         $charEncode = "UTF-8";
         extract($this->vars);           // Extract the vars to local namespace
         $admin_count = $this->admin_count;  // after extract() so set() cannot replace it
+        // For the Logout forms. No session (unit tests, plain HTTP) means no token.
+        $csrf_field = isset($_SESSION) ? new \Security\Csrf($_SESSION)->field() : '';
 
         ob_start();                     // Start output buffering
 

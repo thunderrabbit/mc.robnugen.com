@@ -23,7 +23,10 @@
         <div class="dropdown">
             <a href="/profile/">Profile ▾</a>
             <div class="dropdown-menu">
-                <a href="/logout/">Logout</a>
+                <form action="/logout/" method="POST" class="LogoutForm">
+                    <?= $csrf_field ?>
+                    <button type="submit">Logout</button>
+                </form>
             </div>
         </div>
     </div>
