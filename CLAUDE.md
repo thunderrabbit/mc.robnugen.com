@@ -45,6 +45,11 @@ Test/agent login creds for `https://mc.robnugen.com/` are in `.SECRET_LOGIN_FOR_
 - **Templates**: `classes/Template.php` nests layouts via `grabTheGoods()`; files
   use `.tpl.php`.
 - **Auth**: cookie/session login stored in DB; `Auth\IsLoggedIn`, IP via `Auth\IPBin`.
+- **Session**: start one with `\Auth\Session::start()`, never a bare
+  `session_start()`. The cookie is `__Host-session`, so a sibling subdomain
+  cannot plant a session id and learn the CSRF token. Callers: `prepend.php`
+  (which requires the class before the autoloader) and
+  `Auth\IsLoggedIn::logout()`. Over plain HTTP there is no session.
 
 ## Migrations
 - `db_schemas/NN_name/create_*.sql`; applied set tracked in `applied_DB_versions`.
