@@ -43,6 +43,14 @@ Test/agent login creds for `https://mc.robnugen.com/` are in `.SECRET_LOGIN_FOR_
   `prepend.php` registers the autoloader, sends errors to the log
   (`Security\ErrorOutput::hide()`), runs DB checks, and redirects to
   `/login/register.php` when no users exist.
+- **Security headers**: `Security\Headers::send()` sends `X-Content-Type-Options`,
+  `Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'`,
+  `X-Frame-Options`, `Referrer-Policy: same-origin` and
+  `Strict-Transport-Security: max-age=31536000` (no `includeSubDomains`; no
+  `script-src`, since templates carry inline scripts). `prepend.php` calls it
+  before any output; `login/register.php` and `api/*.php` run without
+  `prepend.php` and call it themselves. A new entry point that skips
+  `prepend.php` must do the same.
 - **Templates**: `classes/Template.php` nests layouts via `grabTheGoods()`; files
   use `.tpl.php`.
 - **Auth**: cookie/session login stored in DB; `Auth\IsLoggedIn`, IP via `Auth\IPBin`.
