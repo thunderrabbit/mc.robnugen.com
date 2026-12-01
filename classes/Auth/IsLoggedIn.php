@@ -13,9 +13,12 @@ class IsLoggedIn
     private int $who_is_logged_in = 0;
 
     private string $loggedInUsername = 'YUNOset?'; // default value, should be overwritten if user is logged in
+    private bool $was_throttled = false;
+
     public function __construct(
         private readonly \PDO $di_pdo,
         private readonly \Config $di_config,
+        private readonly LoginThrottle $di_throttle,
     ) {
     }
 
@@ -38,11 +41,21 @@ class IsLoggedIn
                 $this->who_is_logged_in = $found_user_id;
             }
         } elseif (is_string($username) && $username !== '' && is_string($password) && $password !== '') {
-            $found_user_id = $this->checkPHPHashedPassword($username, $password);
+            // admit() counts this attempt as a failure before anything else, so
+            // parallel guesses cannot slip past the limit together. A refused
+            // attempt never has its password looked at.
+            if (!$this->di_throttle->admit($username, self::serverString('REMOTE_ADDR'))) {
+                $this->was_throttled = true;
+                $found_user_id = 0;
+            } else {
+                $found_user_id = $this->checkPHPHashedPassword($username, $password);
+            }
             if (empty($found_user_id)) {
+                // The failure admit() recorded stands.
                 $this->killCookie();        // bad login, so kill any cookie
                 $this->who_is_logged_in = 0;
             } else {
+                $this->di_throttle->clearFailures($username);
                 $this->setAutoLoginCookie($found_user_id);
                 $this->who_is_logged_in = $found_user_id;
             }
@@ -73,6 +86,14 @@ class IsLoggedIn
         if (is_string($username)) {
             $this->loggedInUsername = $username;
         }
+    }
+
+    /**
+     * Was this request's password login refused for too many failures?
+     */
+    public function wasThrottled(): bool
+    {
+        return $this->was_throttled;
     }
 
     public function getLoggedInUsername(): string
