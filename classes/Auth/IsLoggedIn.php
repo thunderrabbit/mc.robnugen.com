@@ -22,7 +22,7 @@ class IsLoggedIn
     public function checkLogin(\Mlaphp\Request $mla_request): void
     {
         $found_user_id = 0;
-        $cookie = $mla_request->cookie[$this->di_config->cookie_name] ?? null;
+        $cookie = $mla_request->cookie[CookieOptions::name($this->di_config->cookie_name)] ?? null;
         $username = $mla_request->post['username'] ?? null;
         $password = $mla_request->post['pass'] ?? null;
         if (is_string($cookie) && $cookie !== '') {
@@ -113,13 +113,11 @@ class IsLoggedIn
         $stmt = $this->di_pdo->prepare("INSERT INTO `cookies` (`user_id`, `cookie`, `last_access`, `user_agent_md5`, `ip_address`) VALUES (?, ?, ?, ?, ?)");
         $stmt->execute(array_values($record));
 
-        $cookie_options = [
-            'expires' => time() + $this->di_config->cookie_lifetime, // 30 days
-            'path' => '/',
-            'domain' => $this->di_config->domain_name,
-            'samesite' => 'Strict' // None || Lax  || Strict
-        ];
-        setcookie($this->di_config->cookie_name, $cookie, $cookie_options);
+        setcookie(
+            CookieOptions::name($this->di_config->cookie_name),
+            $cookie,
+            CookieOptions::build(time() + $this->di_config->cookie_lifetime), // 30 days
+        );
     }
 
 
@@ -201,13 +199,11 @@ class IsLoggedIn
 
     private function killCookie(): void
     {
-        $cookie_options = [
-            'expires' => time() - 3600,
-            'path' => '/',
-            'domain' => $this->di_config->domain_name,
-            'samesite' => 'Strict' // None || Lax  || Strict
-        ];
-        setcookie($this->di_config->cookie_name, '', $cookie_options);
+        setcookie(
+            CookieOptions::name($this->di_config->cookie_name),
+            '',
+            CookieOptions::build(time() - 3600),
+        );
         $this->who_is_logged_in = 0;
     }
 }

@@ -50,6 +50,10 @@ Test/agent login creds for `https://mc.robnugen.com/` are in `.SECRET_LOGIN_FOR_
   cannot plant a session id and learn the CSRF token. Callers: `prepend.php`
   (which requires the class before the autoloader) and
   `Auth\IsLoggedIn::logout()`. Over plain HTTP there is no session.
+- **Login cookie**: named `__Host-<cookie_name>` (Config's name behind the
+  prefix), host-only with no Domain, Secure, HttpOnly, SameSite=Strict. Its
+  name and options come from `Auth\CookieOptions`; set, kill and lookup in
+  `Auth\IsLoggedIn` all go through it.
 
 ## Migrations
 - `db_schemas/NN_name/create_*.sql`; applied set tracked in `applied_DB_versions`.

@@ -102,6 +102,9 @@ unavailable
 Built with:
 - **Three.js** for 3D rendering
 - **PHP** backend with MySQL database
+- **Host-only cookies:** the login cookie is `__Host-` + `cookie_name` from
+  `Config.php`, and the session cookie is `__Host-session`, so only
+  mc.robnugen.com itself can set or read them (HTTPS only)
 - **Responsive design** for desktop and mobile
 
 ---
