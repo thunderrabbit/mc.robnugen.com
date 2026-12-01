@@ -5,8 +5,11 @@
  * Returns JSON array of curve options with filename and display name
  */
 
-// This endpoint runs without prepend.php, so it sends them itself.
-require_once dirname(__DIR__, 2) . '/classes/Security/Headers.php';
+// This endpoint runs without prepend.php, so it registers the autoloader
+// and sends the security headers itself.
+require_once dirname(__DIR__, 2) . '/classes/Mlaphp/Autoloader.php';
+$autoloader = new \Mlaphp\Autoloader();
+spl_autoload_register($autoloader->load(...));
 \Security\Headers::send();
 
 header('Content-Type: application/json');
