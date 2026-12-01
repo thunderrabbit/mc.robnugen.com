@@ -68,9 +68,15 @@ Test/agent login creds for `https://mc.robnugen.com/` are in `.SECRET_LOGIN_FOR_
 - **New passwords** go through `Auth\PasswordPolicy::problems()` at
   registration and on a password change (empty list = acceptable); login
   never asks, so older passwords keep working. NIST SP 800-63B-4 rules: at
-  least 15 code points and **no composition rules**. The 72-byte maximum is
-  bcrypt's, which would silently cut a longer one. Not done: the breached-
-  password list. `password_needs_rehash()` upgrades an old hash at login.
+  least 15 code points and **no composition rules**. Not done: the
+  breached-password list.
+- **Hashing** goes through `Auth\PasswordHash` only (`make()`,
+  `needsRehash()`, `absentUserHash()`): argon2id where the served PHP lists
+  it, bcrypt otherwise. Under argon2id the policy's cap is 1024 characters;
+  under the bcrypt fallback it refuses anything over 72 bytes, which bcrypt
+  would cut. Login replaces an old (bcrypt or lower-cost) hash. `/admin/`
+  says which algorithm this PHP has (`Auth\Argon2id`); the shell's `php`
+  is a different build.
 - **Login cookie**: named `__Host-<cookie_name>` (Config's name behind the
   prefix), host-only with no Domain, Secure, HttpOnly, SameSite=Strict. Its
   name and options come from `Auth\CookieOptions`; set, kill and lookup in
