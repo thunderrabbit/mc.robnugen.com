@@ -25,6 +25,8 @@ if ($is_logged_in->isLoggedIn() && $is_logged_in->isAdmin()) {
     $page->set(name: "has_pending_migrations", value: !empty($pending));
     // Due notifications, so a chip higher than the migration list says why.
     $page->set(name: "due_notifications", value: new \Admin\Notifications($mla_database)->dueCount());
+    // Asked here because this is the served PHP; see Auth\Argon2id.
+    $page->set(name: "password_hashing", value: \Auth\Argon2id::report());
     $inner = $page->grabTheGoods();
 
     $layout = new \Template(config: $config, admin_count: $admin_count);
