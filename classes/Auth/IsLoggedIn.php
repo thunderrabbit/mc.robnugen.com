@@ -191,11 +191,11 @@ class IsLoggedIn
                 return 0;
             }
             // The one moment the plain password is in hand: if the stored hash is
-            // weaker than password_hash() makes today (an older cost), replace it.
-            if (password_needs_rehash($hashed_password, PASSWORD_DEFAULT)) {
+            // another algorithm (bcrypt before argon2id) or an older cost, replace it.
+            if (PasswordHash::needsRehash($hashed_password)) {
                 new \Database\PasswordRepository($this->di_pdo)->updatePasswordHash(
                     (int) $user_id,
-                    password_hash($password, PASSWORD_DEFAULT),
+                    PasswordHash::make($password),
                 );
             }
             return (int) $user_id;
