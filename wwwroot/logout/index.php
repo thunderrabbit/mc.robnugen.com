@@ -11,7 +11,12 @@ include_once $matches[1] . '/prepend.php';
  * @var \Auth\IsLoggedIn $is_logged_in
  */
 
-$is_logged_in->logout();
-// We logged out.. yay!
+// Logging out changes state, so it takes a POST carrying the session's CSRF
+// token. A GET (a link, an <img>, a redirect from another site) logs nobody
+// out, and neither does a POST from a page that could not read our token.
+$is_post = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST';
+if ($is_post && new \Security\Csrf($_SESSION)->isValid($_POST[\Security\Csrf::FIELD] ?? null)) {
+    $is_logged_in->logout();
+}
 header(header: "Location: /");
 exit;
