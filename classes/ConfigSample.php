@@ -11,6 +11,14 @@ class Config
     /** @var string */
     public $app_path = '/home/user/sub.domain.com';
 
+    /**
+     * Print PHP errors and uncaught exceptions on screen instead of only
+     * logging them. Only for a site strangers cannot reach.
+     *
+     * @var bool
+     */
+    public $display_errors = false;
+
     /** @var string */
     public $dbHost = "eich";
     /** @var string */
