@@ -65,6 +65,12 @@ Test/agent login creds for `https://mc.robnugen.com/` are in `.SECRET_LOGIN_FOR_
   An unknown username still runs `password_verify()` against a fixed
   stand-in hash (`IsLoggedIn::ABSENT_USER_HASH`), so it takes as long to
   refuse as a wrong password.
+- **New passwords** go through `Auth\PasswordPolicy::problems()` at
+  registration and on a password change (empty list = acceptable); login
+  never asks, so older passwords keep working. NIST SP 800-63B-4 rules: at
+  least 15 code points and **no composition rules**. The 72-byte maximum is
+  bcrypt's, which would silently cut a longer one. Not done: the breached-
+  password list. `password_needs_rehash()` upgrades an old hash at login.
 - **Login cookie**: named `__Host-<cookie_name>` (Config's name behind the
   prefix), host-only with no Domain, Secure, HttpOnly, SameSite=Strict. Its
   name and options come from `Auth\CookieOptions`; set, kill and lookup in
