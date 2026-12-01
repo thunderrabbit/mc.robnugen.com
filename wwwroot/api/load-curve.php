@@ -6,6 +6,10 @@
  * Returns: JSON with coordinates array
  */
 
+// This endpoint runs without prepend.php, so it sends them itself.
+require_once dirname(__DIR__, 2) . '/classes/Security/Headers.php';
+\Security\Headers::send();
+
 header('Content-Type: application/json');
 
 // Paths to curves directories (relative to project root)
