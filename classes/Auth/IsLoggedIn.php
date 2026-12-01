@@ -187,7 +187,18 @@ class IsLoggedIn
         if (password_verify($password, $hashed_password)) {
             // password is correct, so this user_id has logged in properly
             $user_id = $user_id_and_hash_array['user_id'] ?? 0;
-            return is_numeric($user_id) ? (int) $user_id : 0;
+            if (!is_numeric($user_id)) {
+                return 0;
+            }
+            // The one moment the plain password is in hand: if the stored hash is
+            // weaker than password_hash() makes today (an older cost), replace it.
+            if (password_needs_rehash($hashed_password, PASSWORD_DEFAULT)) {
+                new \Database\PasswordRepository($this->di_pdo)->updatePasswordHash(
+                    (int) $user_id,
+                    password_hash($password, PASSWORD_DEFAULT),
+                );
+            }
+            return (int) $user_id;
         }
 
         return 0;
