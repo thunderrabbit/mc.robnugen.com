@@ -40,16 +40,16 @@ Test/agent login creds for `https://mc.robnugen.com/` are in `.SECRET_LOGIN_FOR_
   preg_match('#^(/home/[^/]+/[^/]+)#', __DIR__, $matches);
   include_once $matches[1] . '/prepend.php';
   ```
-  `prepend.php` enables on-screen errors, registers the autoloader, runs DB checks,
-  and redirects to `/login/register.php` when no users exist.
+  `prepend.php` registers the autoloader, sends errors to the log
+  (`Security\ErrorOutput::hide()`), runs DB checks, and redirects to
+  `/login/register.php` when no users exist.
 - **Templates**: `classes/Template.php` nests layouts via `grabTheGoods()`; files
   use `.tpl.php`.
 - **Auth**: cookie/session login stored in DB; `Auth\IsLoggedIn`, IP via `Auth\IPBin`.
 - **Session**: start one with `\Auth\Session::start()`, never a bare
   `session_start()`. The cookie is `__Host-session`, so a sibling subdomain
   cannot plant a session id and learn the CSRF token. Callers: `prepend.php`
-  (which requires the class before the autoloader) and
-  `Auth\IsLoggedIn::logout()`. Over plain HTTP there is no session.
+  and `Auth\IsLoggedIn::logout()`. Over plain HTTP there is no session.
 - **Login cookie**: named `__Host-<cookie_name>` (Config's name behind the
   prefix), host-only with no Domain, Secure, HttpOnly, SameSite=Strict. Its
   name and options come from `Auth\CookieOptions`; set, kill and lookup in
@@ -72,6 +72,11 @@ Test/agent login creds for `https://mc.robnugen.com/` are in `.SECRET_LOGIN_FOR_
   baseline; phpcs excludes are listed in `phpcs.xml`.
 
 ## Debugging & deploy
-- `?debug=1` on any URL; `\PrintRob\Debug::printRob($var)` for formatted dumps; errors print to screen.
+- `?debug=1` on any URL; `\PrintRob\Debug::printRob($var)` for formatted dumps.
+- **Errors go to the error log**, not the screen: `Security\ErrorOutput`
+  logs an uncaught exception as one line and shows a plain 500; setup
+  problems log and show a 503. To see them on screen, set
+  `public $display_errors = true;` in that site's own `Config.php` (only
+  where strangers can't reach it).
 - `scp_files_to_dh.sh` (gitignored, create locally) watches files and SCPs to
   `barefoot_rob@drc:/home/username/domain.com/`.
