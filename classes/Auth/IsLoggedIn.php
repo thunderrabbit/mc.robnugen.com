@@ -162,8 +162,10 @@ class IsLoggedIn
      * @param string $password
      * @return int The user_id, or 0 when the password does not match
      */
-    private function checkPHPHashedPassword(string $username, string $password): int
-    {
+    private function checkPHPHashedPassword(
+        string $username,
+        #[\SensitiveParameter] string $password
+    ): int {
         // get password hash
         $user_id_and_hash_array = $this->getIDandPHPHashedPasswordForUsername($username);
         if (!empty($user_id_and_hash_array)) {
@@ -183,6 +185,7 @@ class IsLoggedIn
 
 
     private function getUserIdForCookieInDatabase(
+        #[\SensitiveParameter]
         string $cookie,
         string $ip_address,
         string $user_agent
