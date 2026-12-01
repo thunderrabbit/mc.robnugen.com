@@ -70,7 +70,11 @@ if (!empty($errors)) {
     exit;
 }
 
-$is_logged_in = new \Auth\IsLoggedIn($mla_database, $config);
+$is_logged_in = new \Auth\IsLoggedIn(
+    $mla_database,
+    $config,
+    new \Auth\LoginThrottle($mla_database),
+);
 $is_logged_in->checkLogin($mla_request);
 
 // Count what waits for an admin: pending migrations plus due notifications.

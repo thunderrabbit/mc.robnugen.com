@@ -5,6 +5,11 @@
             ✓ Account created successfully! Please log in with your new credentials.
         </div>
     <?php endif; ?>
+    <?php if (isset($show_throttled_message) && $show_throttled_message): ?>
+        <div style="background-color: #fff3cd; border: 1px solid #ffeeba; color: #856404; padding: 12px; border-radius: 4px; margin-bottom: 20px;">
+            Too many login attempts. Please wait 15 minutes and try again.
+        </div>
+    <?php endif; ?>
     <form action="" method="POST">
         <div class="form-row">
             <label for="username">Username:</label>

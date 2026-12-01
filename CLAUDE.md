@@ -50,6 +50,10 @@ Test/agent login creds for `https://mc.robnugen.com/` are in `.SECRET_LOGIN_FOR_
   `session_start()`. The cookie is `__Host-session`, so a sibling subdomain
   cannot plant a session id and learn the CSRF token. Callers: `prepend.php`
   and `Auth\IsLoggedIn::logout()`. Over plain HTTP there is no session.
+- **Login throttle**: `Auth\LoginThrottle::admit()` records each password
+  login as a failure *before* the password is checked (5 per username, 20 per
+  IP, 15-minute window, table `login_attempts`); a correct password clears
+  the username's rows. A missing table means no throttle.
 - **Login cookie**: named `__Host-<cookie_name>` (Config's name behind the
   prefix), host-only with no Domain, Secure, HttpOnly, SameSite=Strict. Its
   name and options come from `Auth\CookieOptions`; set, kill and lookup in
