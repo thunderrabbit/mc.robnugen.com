@@ -118,11 +118,22 @@ Multiple formats supported!">
 </div>
 
 
-<!-- Three.js CDN -->
-<script src="https://cdn.jsdelivr.net/npm/three@0.145.0/build/three.min.js" integrity="sha384-+SwWbnsGY/t3OXVAS6HjMD17NY002cJxCjst/IgjKrteM33IUnwAA2E1g9GAJH2f" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.145.0/examples/js/controls/OrbitControls.js" integrity="sha384-JgJ+i2aY66WOpoy8gaHf9qPa7F0njVMMU5PHiyp3XNS/xUhDow/9zampfl1dXLAz" crossorigin="anonymous"></script>
+<!-- Three.js CDN (ES modules via import map) -->
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.145.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.145.0/examples/jsm/"
+    }
+}
+</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.145.0/build/three.module.js" integrity="sha384-D5chtu28ZTnLB+ntDkE/IM65wndGw1NB7eVUEEJk+GiUt/+VJlvZC26KwMAM8olN" crossorigin="anonymous">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.145.0/examples/jsm/controls/OrbitControls.js" integrity="sha384-M+pkep2lk9C8875Bej3JsG3sHVzgrPIQU9TS0DFy+RsG2QLvhFvdaCjO90ek0aXT" crossorigin="anonymous">
 
-<script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
 // Color name to hex mapping
 const COLOR_MAP = {
     'red': 0xff0000,
@@ -284,7 +295,7 @@ class MCVisualizer {
         this.container.appendChild(this.renderer.domElement);
 
         // Controls - orbit around the origin
-        this.controls = new THREE.OrbitControls(this.camera, this.renderer.domElement);
+        this.controls = new OrbitControls(this.camera, this.renderer.domElement);
         this.controls.target.set(this.originOffset.x, this.originOffset.y, this.originOffset.z);
         this.controls.enableDamping = true;
         this.controls.dampingFactor = 0.05;
