@@ -8,7 +8,8 @@
 
         <div class="form-row">
             <label for="password">Password:</label>
-            <input type="password" name="pass" id="password" required>
+            <input type="password" name="pass" id="password" required minlength="<?= \Auth\PasswordPolicy::MIN_CHARACTERS ?>" autocomplete="new-password">
+            <small>At least <?= \Auth\PasswordPolicy::MIN_CHARACTERS ?> characters. Several unrelated words work well.</small>
         </div>
 
         <div class="form-row">
