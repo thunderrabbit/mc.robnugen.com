@@ -124,6 +124,10 @@ Multiple formats supported!">
     "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.145.0/build/three.module.js",
         "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.145.0/examples/jsm/"
+    },
+    "integrity": {
+        "https://cdn.jsdelivr.net/npm/three@0.145.0/build/three.module.js": "sha384-D5chtu28ZTnLB+ntDkE/IM65wndGw1NB7eVUEEJk+GiUt/+VJlvZC26KwMAM8olN",
+        "https://cdn.jsdelivr.net/npm/three@0.145.0/examples/jsm/controls/OrbitControls.js": "sha384-M+pkep2lk9C8875Bej3JsG3sHVzgrPIQU9TS0DFy+RsG2QLvhFvdaCjO90ek0aXT"
     }
 }
 </script>

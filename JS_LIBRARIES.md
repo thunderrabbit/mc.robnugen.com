@@ -10,7 +10,7 @@ templates.
 - **Loaded at**: `templates/index.tpl.php`, import map entry `three` ->
   `https://cdn.jsdelivr.net/npm/three@0.145.0/build/three.module.js`
 - **How**: ES module through an import map (jsDelivr, npm package `three`);
-  a `modulepreload` link pins it with `integrity` (sha384) and `crossorigin="anonymous"`
+  an `integrity` block in the import map and a `modulepreload` link both carry the sha384 hash (the link also has `crossorigin="anonymous"`)
 - **Needs**: nothing
 - **Latest**: 0.187.0 (https://registry.npmjs.org/three/latest, checked
   2026-11-24). It no longer ships `build/three.min.js` as a classic script
@@ -27,7 +27,7 @@ templates.
   `three/addons/controls/OrbitControls.js`, which the import map points at
   `https://cdn.jsdelivr.net/npm/three@0.145.0/examples/jsm/controls/OrbitControls.js`
 - **How**: ES module through the same import map (jsDelivr, same `three` package),
-  pinned by a `modulepreload` link with `integrity` (sha384) and `crossorigin="anonymous"`
+  pinned by its own entry in the import map's `integrity` block and by a `modulepreload` link (sha384, `crossorigin="anonymous"`)
 - **Needs**: three.js above (imports `three` from the import map); the two
   must stay on the same version
 - **Latest**: same package, 0.187.0, but `examples/js/` was removed after
@@ -43,8 +43,7 @@ templates.
 - `templates/admin/migrate_tables.tpl.php:2`: `applyMigration()`, a
   `fetch()` call to `/admin/apply_migration.php` for the migration dashboard.
 
-No script is named from PHP (no `.js` strings in `*.php`), no import map
-and no `import` statements.
+No script is named from PHP (no `.js` strings in `*.php`), no `import` statements outside that one module.
 
 ## Notes for later steps
 
@@ -53,4 +52,4 @@ and no `import` statements.
   paths (`build/three.min.js`, `examples/js/`) are no longer used, so the
   version can now move past 0.147.0, one minor at a time.
 - Both three.js files are on one version and must move together (edit the
-  two import map URLs and the two `modulepreload` hrefs and hashes).
+  two import map URLs, the `integrity` block, and the two `modulepreload` hrefs and hashes).
