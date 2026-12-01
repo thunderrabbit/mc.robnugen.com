@@ -11,14 +11,26 @@ include_once $matches[1] . '/classes/Mlaphp/Autoloader.php';
 $autoloader = new \Mlaphp\Autoloader();
 spl_autoload_register($autoloader->load(...));
 
+// Errors go to the log until Config says otherwise, below.
+\Security\ErrorOutput::hide();
+
 $mla_request = new \Mlaphp\Request();
 
 try {
     $config = new \Config();
     // @phpstan-ignore catch.neverThrown (the autoloader throws when Config.php is missing)
 } catch (\Exception $e) {
-    echo "Couldn't create Config cause " . $e->getMessage();
+    // The message names paths: log it, don't show it.
+    error_log("Couldn't create Config cause " . $e->getMessage());
+    http_response_code(503);
+    echo "<h1>Site unavailable</h1><p>This site is not configured yet.</p>";
     exit;
+}
+
+// A Config.php older than $display_errors has no such property.
+$show_errors = (get_object_vars($config)['display_errors'] ?? false) === true;
+if ($show_errors) {
+    \Security\ErrorOutput::show();
 }
 
 $mla_database = \Database\Base::getPDO($config);

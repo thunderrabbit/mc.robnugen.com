@@ -2,18 +2,15 @@
 
 const SENTIMENTAL_VERSION = "MG Steps";
 
-# write errors to screen
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-
-// Loaded by hand: the session starts before the autoloader exists.
-require_once __DIR__ . '/classes/Auth/Session.php';
-\Auth\Session::start();
 require_once __DIR__ . '/classes/Mlaphp/Autoloader.php';
 // create autoloader instance and register the method with SPL
 $autoloader = new \Mlaphp\Autoloader();
 spl_autoload_register($autoloader->load(...));
+
+// Errors go to the log until Config says otherwise, below.
+\Security\ErrorOutput::hide();
+
+\Auth\Session::start();
 
 $mla_request = new \Mlaphp\Request();
 
@@ -21,8 +18,17 @@ try {
     $config = new \Config();
     // @phpstan-ignore catch.neverThrown (the autoloader throws when Config.php is missing)
 } catch (\Exception $e) {
-    echo "Couldn't create Config cause " . $e->getMessage();
+    // The message names paths: log it, don't show it.
+    error_log("Couldn't create Config cause " . $e->getMessage());
+    http_response_code(503);
+    echo "<h1>Site unavailable</h1><p>This site is not configured yet.</p>";
     exit;
+}
+
+// A Config.php older than $display_errors has no such property.
+$show_errors = (get_object_vars($config)['display_errors'] ?? false) === true;
+if ($show_errors) {
+    \Security\ErrorOutput::show();
 }
 
 $mla_database = \Database\Base::getPDO($config);
@@ -47,12 +53,20 @@ if (
 
 
 if (!empty($errors)) {
-    echo "<h1>Database Errors</h1>";
-    echo "<ul>";
+    // These name the database. The operator reads them in the error log,
+    // or on screen with $display_errors on.
     foreach ($errors as $error) {
-        echo "<li>" . htmlspecialchars($error) . "</li>";
+        error_log("Setup problem: " . $error);
     }
-    echo "</ul>";
+    http_response_code(503);
+    echo "<h1>Site unavailable</h1>";
+    if ($show_errors) {
+        echo "<ul>";
+        foreach ($errors as $error) {
+            echo "<li>" . htmlspecialchars($error) . "</li>";
+        }
+        echo "</ul>";
+    }
     exit;
 }
 
