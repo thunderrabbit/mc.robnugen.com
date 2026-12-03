@@ -27,7 +27,7 @@ class IsLoggedIn
         $found_user_id = 0;
         $cookie = $mla_request->cookie[CookieOptions::name($this->di_config->cookie_name)] ?? null;
         $username = $mla_request->post['username'] ?? null;
-        $password = $mla_request->post['pass'] ?? null;
+        $password = \Input\PasswordField::read($mla_request->post, 'pass');
         if (is_string($cookie) && $cookie !== '') {
             $found_user_id = $this->getUserIdForCookieInDatabase(
                 cookie: $cookie,
@@ -40,7 +40,7 @@ class IsLoggedIn
             } else {
                 $this->who_is_logged_in = $found_user_id;
             }
-        } elseif (is_string($username) && $username !== '' && is_string($password) && $password !== '') {
+        } elseif (is_string($username) && $username !== '' && $password !== '') {
             // admit() counts this attempt as a failure before anything else, so
             // parallel guesses cannot slip past the limit together. A refused
             // attempt never has its password looked at.

@@ -49,10 +49,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // handle form submission...
     $mla_database = \Database\Base::getPDO($config);
     $username = $_POST['username'] ?? '';
-    $password = $_POST['pass'] ?? '';
     // A field posted as an array (name[]=x) counts as empty.
     $username = is_string($username) ? trim($username) : '';
-    $password = is_string($password) ? $password : '';
+    $password = \Input\PasswordField::read($_POST, 'pass');
 
     // Validate input
     $errors = [];
