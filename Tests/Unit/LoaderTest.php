@@ -73,6 +73,32 @@ class LoaderTest extends Unit
         Loader::load($this->root);
     }
 
+    public function testFallsBackToTheOldConfigFile(): void
+    {
+        // Declares the global \Config, so it can run once per process: this is that once.
+        mkdir($this->root . '/classes', 0700, true);
+        file_put_contents($this->root . '/' . Loader::LEGACY_FILE, '<?php
+            class Config {
+                public $domain_name = "old.example.com";
+                public $cookie_name = "old_auth";
+                public $app_path = "/home/user/sub.domain.com";
+                public $dbHost = "h";
+                public $dbName = "n";
+                public $dbUser = "u";
+                public $dbPass = "p";
+            }');
+
+        try {
+            $settings = Loader::load($this->root);
+        } finally {
+            unlink($this->root . '/' . Loader::LEGACY_FILE);
+            rmdir($this->root . '/classes');
+        }
+
+        $this->assertSame('old.example.com', $settings->domain_name);
+        $this->assertSame($this->root, $settings->app_path);
+    }
+
     public function testLegacyConfigKeepsItsValuesAndLosesItsAppPath(): void
     {
         $legacy = new class {

@@ -13,7 +13,7 @@ class Base
      *
      * @return void
      */
-    private static function initDB(\Config $config): void
+    private static function initDB(\Config\Settings $config): void
     {
         /** START - Database **/
         if (empty(self::$pdo)) {
@@ -63,7 +63,7 @@ class Base
         /** END - Database **/
     }
 
-    public static function getPDO(\Config $config): \PDO
+    public static function getPDO(\Config\Settings $config): \PDO
     {
         self::initDB($config);
         return self::$pdo ?? throw new \Database\EDatabaseException("initDB() left no connection");
@@ -72,7 +72,7 @@ class Base
     /**
      * Check if database exists using native PDO
      */
-    public static function databaseExists(\Config $config): bool
+    public static function databaseExists(\Config\Settings $config): bool
     {
         try {
             // Connect without database name to check if server is reachable

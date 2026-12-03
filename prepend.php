@@ -18,19 +18,16 @@ spl_autoload_register($autoloader->load(...));
 $mla_request = new \Mlaphp\Request();
 
 try {
-    $config = new \Config();
-    // @phpstan-ignore catch.neverThrown (the autoloader throws when Config.php is missing)
-} catch (\Exception $e) {
-    // The message names paths: log it, don't show it.
-    error_log("Couldn't create Config cause " . $e->getMessage());
+    $config = \Config\Loader::load(__DIR__);
+} catch (\Config\EConfigInvalid $e) {
+    // Names the file or key, never a value, and the path is ours: log, don't show.
+    error_log("Couldn't load config: " . $e->getMessage());
     http_response_code(503);
     echo "<h1>Site unavailable</h1><p>This site is not configured yet.</p>";
     exit;
 }
 
-// A Config.php older than $display_errors has no such property.
-$show_errors = (get_object_vars($config)['display_errors'] ?? false) === true;
-if ($show_errors) {
+if ($config->display_errors) {
     \Security\ErrorOutput::show();
 }
 
@@ -63,7 +60,7 @@ if (!empty($errors)) {
     }
     http_response_code(503);
     echo "<h1>Site unavailable</h1>";
-    if ($show_errors) {
+    if ($config->display_errors) {
         echo "<ul>";
         foreach ($errors as $error) {
             echo "<li>" . htmlspecialchars($error) . "</li>";

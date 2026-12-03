@@ -10,8 +10,7 @@ class AdminCountTest extends Unit
 {
     private function render(string $layout, int $admin_count, bool $try_to_replace = false): string
     {
-        $config = new \Config();
-        $config->app_path = dirname(__DIR__, 2);
+        $config = \Tests\Unit\TestSettings::at(dirname(__DIR__, 2));
 
         $page = new \Template(config: $config, admin_count: $admin_count);
         $page->setTemplate($layout);
