@@ -5,6 +5,7 @@
 <p>This page can show numbers of workers, parts, snippets, etc</p>
 
 <p><a href="/admin/notifications/">Notifications</a>: <?= (int) ($due_notifications ?? 0) ?> due.</p>
+<p><a href="https://mg.robnugen.com/projects/create.php">Make a project for this site</a></p>
 <p>Password hashing: <?= htmlspecialchars($password_hashing ?? 'not checked') ?>.</p>
 
 <?php
