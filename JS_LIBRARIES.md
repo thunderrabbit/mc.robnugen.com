@@ -1,8 +1,8 @@
 # JavaScript libraries
 
 Every script the site loads from somewhere else. mc has no `package.json`,
-no build step and no `.js` files of its own; all JavaScript is inline in
-templates.
+no build step. Its own JavaScript is one file, `wwwroot/js/send-as-hex.js`,
+plus inline scripts in templates.
 
 ## three.js
 
@@ -27,7 +27,15 @@ templates.
   must stay on the same version
 - **Latest**: same package, 0.187.0; the site is on it.
 
-## Site's own scripts (all inline)
+## Site's own scripts
+
+- `wwwroot/js/send-as-hex.js`: sends each password field as the hex of its
+  UTF-8 bytes under `<name>_hex` on the form's `formdata` event; PHP decodes
+  it in `Input\PasswordField`. No library needed. Served from the repo, loaded
+  with `<script src="/js/send-as-hex.js" defer>` at
+  `templates/login/login_content.tpl.php:33`,
+  `templates/login/register_content.tpl.php:24` and
+  `templates/profile/index.tpl.php:57`.
 
 - `templates/index.tpl.php`, one `<script type="module">`: the whole 3D
   visualizer: coordinate parser, scene/renderer, paths, chunk claims,
@@ -35,7 +43,7 @@ templates.
 - `templates/admin/migrate_tables.tpl.php:2`: `applyMigration()`, a
   `fetch()` call to `/admin/apply_migration.php` for the migration dashboard.
 
-No script is named from PHP (no `.js` strings in `*.php`), no `import` statements outside that one module.
+No script is named from PHP (no `.js` strings in `*.php`), no `import` statements outside the one inline module.
 
 ## Notes for later steps
 
