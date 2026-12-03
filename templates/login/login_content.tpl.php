@@ -18,7 +18,7 @@
 
         <div class="form-row">
             <label for="password">Password:</label>
-            <input type="password" name="pass" id="password" required>
+            <input type="password" data-send-as-hex name="pass" id="password" required>
         </div>
 
         <div class="form-row">
@@ -30,3 +30,4 @@
         Don't have an account? <a href="/login/register.php" style="color: #3498db;">Create one</a>
     </p>
 </div>
+<script src="/js/send-as-hex.js" defer></script>
