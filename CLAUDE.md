@@ -92,6 +92,13 @@ Test/agent login creds for `https://mc.robnugen.com/` are in `.SECRET_LOGIN_FOR_
   `site_config.php` behind the prefix), host-only with no Domain, Secure, HttpOnly, SameSite=Strict. Its
   name and options come from `Auth\CookieOptions`; set, kill and lookup in
   `Auth\IsLoggedIn` all go through it.
+- **PHP floor**: `Version\Php::requireFloor()` runs first in `prepend.php`
+  and in each entry point that skips it (`login/register.php`,
+  `api/delete-curve.php`, `list-curves.php`, `load-curve.php`). Below PHP 8.6
+  it logs the running version and answers 503. A new entry point that skips
+  `prepend.php` must call it too. Use no 8.6-only syntax: `composer.json`,
+  `phpstan.neon` and the commit hook stay on the PHP the gates run on (8.5),
+  and may trail the runtime floor while no runner image exists for 8.6.
 
 ## Migrations
 - `db_schemas/NN_name/create_*.sql`; applied set tracked in `applied_DB_versions`.

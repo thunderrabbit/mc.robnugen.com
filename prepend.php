@@ -7,6 +7,9 @@ require_once __DIR__ . '/classes/Mlaphp/Autoloader.php';
 $autoloader = new \Mlaphp\Autoloader();
 spl_autoload_register($autoloader->load(...));
 
+// First: on a PHP older than the one the site was reviewed on, stop here.
+\Version\Php::requireFloor();
+
 // Errors go to the log until Config says otherwise, below.
 \Security\ErrorOutput::hide();
 
