@@ -48,7 +48,7 @@ class Utilities
         $realBase = realpath($appPath . "/db_schemas");
         $realTarget = realpath($fullPath);
 
-        if (!$realBase || !$realTarget || !str_starts_with($realTarget, $realBase)) {
+        if (!$realBase || !$realTarget || !str_starts_with($realTarget, $realBase . DIRECTORY_SEPARATOR)) {
             throw new \Exception("Resolved path escapes base directory: $versionWithFile");
         }
 

@@ -46,6 +46,28 @@ class UtilitiesTest extends Unit
         $this->assertSame(realpath($this->appPath() . '/db_schemas/00_bedrock/create_users.sql'), $path);
     }
 
+    public function testSchemaPathRefusesSiblingSharingTheBaseName(): void
+    {
+        $root = sys_get_temp_dir() . '/utilities_boundary_' . bin2hex(random_bytes(4));
+        mkdir($root . '/db_schemas', 0777, true);
+        mkdir($root . '/db_schemas_old/00_sneaky', 0777, true);
+        file_put_contents($root . '/db_schemas_old/00_sneaky/create_x.sql', 'SELECT 1;');
+        symlink($root . '/db_schemas_old/00_sneaky', $root . '/db_schemas/00_sneaky');
+
+        try {
+            $this->expectException(\Exception::class);
+            $this->expectExceptionMessage('escapes base directory');
+            \Utilities::getSchemaFilePath($root, '00_sneaky/create_x.sql');
+        } finally {
+            unlink($root . '/db_schemas/00_sneaky');
+            unlink($root . '/db_schemas_old/00_sneaky/create_x.sql');
+            rmdir($root . '/db_schemas_old/00_sneaky');
+            rmdir($root . '/db_schemas_old');
+            rmdir($root . '/db_schemas');
+            rmdir($root);
+        }
+    }
+
     public function testRandomStringHasRequestedLengthAndAlphabet(): void
     {
         $s = \Utilities::randomString(32, 'ab');
