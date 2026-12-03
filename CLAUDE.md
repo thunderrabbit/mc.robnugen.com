@@ -99,7 +99,8 @@ Test/agent login creds for `https://mc.robnugen.com/` are in `.SECRET_LOGIN_FOR_
   baseline; phpcs excludes are listed in `phpcs.xml`.
 
 ## Debugging & deploy
-- `?debug=1` on any URL; `\PrintRob\Debug::printRob($var)` for formatted dumps.
+- `\PrintRob\Debug::printRob($var)` for formatted dumps. No URL parameter turns
+  debugging on.
 - **Errors go to the error log**, not the screen: `Security\ErrorOutput`
   logs an uncaught exception as one line and shows a plain 500; setup
   problems log and show a 503. To see them on screen, set

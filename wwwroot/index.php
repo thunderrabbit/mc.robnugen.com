@@ -13,11 +13,6 @@ include_once $matches[1] . '/prepend.php';
  * @var \Auth\IsLoggedIn $is_logged_in
  */
 
-$debugLevel = filter_var($_GET['debug'] ?? 0, FILTER_VALIDATE_INT) ?: 0;
-if ($debugLevel > 0) {
-    echo "<pre>Debug Level: $debugLevel</pre>";
-}
-
 if ($is_logged_in->isLoggedIn()) {
     // Logged in - show main site homepage
     $page = new \Template(config: $config, admin_count: $admin_count);
