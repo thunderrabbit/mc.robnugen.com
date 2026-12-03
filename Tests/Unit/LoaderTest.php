@@ -140,7 +140,7 @@ class LoaderTest extends Unit
 
     public function testLegacyConfigWithAnEmptyCookieNameStopsTheSite(): void
     {
-        // ConfigSample shipped cookie_name = ''; a site that never set it fails closed.
+        // The old ConfigSample shipped cookie_name = ''; a site that never set it fails closed.
         $legacy = new class {
             public string $domain_name = 'example.com';
             public string $cookie_name = '';
