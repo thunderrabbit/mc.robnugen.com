@@ -22,13 +22,13 @@
 
                         <div class="PageRow noborder">
                             <label for="req2">Password:</label>
-                            <div class="PageInput"><input type="password" name="pass" class="validate[required]" id="req2" /></div>
+                            <div class="PageInput"><input type="password" data-send-as-hex name="pass" class="validate[required]" id="req2" /></div>
                             <div class="fix"></div>
                         </div>
 
                         <div class="PageRow noborder">
                             <label for="req3">Confirm:</label>
-                            <div class="PageInput"><input type="password" name="pass_verify" class="validate[required]" id="req3" /></div>
+                            <div class="PageInput"><input type="password" data-send-as-hex name="pass_verify" class="validate[required]" id="req3" /></div>
                             <div class="fix"></div>
                         </div>
                         <div class="PageRow noborder">
