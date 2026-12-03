@@ -26,8 +26,7 @@ class AdminNotificationsPageTest extends Unit
         array $upcoming = [],
         array $form = self::EMPTY_FORM,
     ): string {
-        $config = new \Config();
-        $config->app_path = dirname(__DIR__, 2);  // project root: real templates/
+        $config = \Tests\Unit\TestSettings::at(dirname(__DIR__, 2));
         $session = ['csrf_token' => 'page-token'];
         $page = new \Template(config: $config, admin_count: 0);
         $page->set('csrf', new \Security\Csrf($session));

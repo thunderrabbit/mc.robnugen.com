@@ -31,7 +31,18 @@ Test/agent login creds for `https://mc.robnugen.com/` are in `.SECRET_LOGIN_FOR_
 (gitignored). Use them to log in and exercise the saved-coords/admin flows.
 
 ## Framework facts (not obvious from the tree)
-- **Config**: create `classes/Config.php` from `classes/ConfigSample.php` (gitignored).
+- **Config**: copy `site_config.sample.php` to `site_config.php` in the
+  project root (gitignored, chmod 600): an array of only this server's
+  values. `Config\Loader::load($root)` turns it into a read-only
+  `Config\Settings`, which holds every default and refuses an unknown key,
+  a wrong type, an empty credential or a bad cookie name (503, and the
+  error log names the key, never its value). `app_path` is not a key: the
+  loader passes the project root. A server with only the old
+  `classes/Config.php` (global class `Config`) still works through the
+  loader's fallback until it is converted; mg's
+  `tools/site-standards/convert-site-config.sh` moves it over. A new
+  setting goes into `Settings` (property, `KEYS`, `fromArray()`), never
+  read as `$config->x ?? default`.
 - **Autoloader**: `\Mlaphp\Autoloader` maps namespace separators to dirs under
   `classes/` (`Auth\`, `Database\`, `Mlaphp\`). No composer/npm.
 - **Bootstrap**: every PHP file (not templates or prepend itself) includes
@@ -77,8 +88,8 @@ Test/agent login creds for `https://mc.robnugen.com/` are in `.SECRET_LOGIN_FOR_
   would cut. Login replaces an old (bcrypt or lower-cost) hash. `/admin/`
   says which algorithm this PHP has (`Auth\Argon2id`); the shell's `php`
   is a different build.
-- **Login cookie**: named `__Host-<cookie_name>` (Config's name behind the
-  prefix), host-only with no Domain, Secure, HttpOnly, SameSite=Strict. Its
+- **Login cookie**: named `__Host-<cookie_name>` (`cookie_name` from
+  `site_config.php` behind the prefix), host-only with no Domain, Secure, HttpOnly, SameSite=Strict. Its
   name and options come from `Auth\CookieOptions`; set, kill and lookup in
   `Auth\IsLoggedIn` all go through it.
 
@@ -104,7 +115,7 @@ Test/agent login creds for `https://mc.robnugen.com/` are in `.SECRET_LOGIN_FOR_
 - **Errors go to the error log**, not the screen: `Security\ErrorOutput`
   logs an uncaught exception as one line and shows a plain 500; setup
   problems log and show a 503. To see them on screen, set
-  `public $display_errors = true;` in that site's own `Config.php` (only
+  `'display_errors' => true` in that server's own `site_config.php` (only
   where strangers can't reach it).
 - `scp_files_to_dh.sh` (gitignored, create locally) watches files and SCPs to
   `barefoot_rob@drc:/home/username/domain.com/`.

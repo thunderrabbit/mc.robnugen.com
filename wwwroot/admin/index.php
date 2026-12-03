@@ -8,7 +8,7 @@ include_once $matches[1] . '/prepend.php';
 /**
  * Set up by prepend.php.
  *
- * @var \Config $config
+ * @var \Config\Settings $config
  * @var int $admin_count
  * @var \PDO $mla_database
  * @var \Database\DBExistaroo $dbExistaroo

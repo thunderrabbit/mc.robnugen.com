@@ -9,7 +9,7 @@ class Template
     protected $vars;
 
     public function __construct(
-        \Config $config,
+        \Config\Settings $config,
         private readonly int $admin_count,
     ) {
         $this->template_location = "{$config->app_path}/templates";
