@@ -166,8 +166,8 @@ class SettingsTest extends Unit
 
         $this->expectException(\Error::class);
         $this->expectExceptionMessage('readonly');
-        // @phpstan-ignore assign.propertyProtectedSet (the point of the test)
-        $settings->display_errors = true;
+        // Through reflection, which PHPStan does not refuse, so PHP is the one that does.
+        new \ReflectionProperty($settings, 'display_errors')->setValue($settings, true);
     }
 
     public function testDumpHidesThePassword(): void
